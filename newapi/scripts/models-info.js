@@ -49,12 +49,17 @@ async function main() {
         const last = id.split("/").pop();
         if (last) meta.set(last, m);
       }
-      // 别名映射：opencode 免费变体与 OpenRouter 同源模型（推断）
-      const ALIASES = { "ox-alpha-free": "stealth/ox-alpha" };
+      // 别名映射：opencode 免费变体与 OpenRouter 同源模型
+      // 官方确认: OpenCode Zen 文档 "Ox Alpha Free (Unlimited)" = opencode/x-preview-f-free，
+      // 与 OpenRouter 的 stealth/ox-alpha 为同一模型（1M 上下文、text/image/video、免费）
+      const ALIASES = {
+        "ox-alpha-free": "stealth/ox-alpha",
+        "x-preview-f-free": "stealth/ox-alpha",
+      };
       for (const [alias, target] of Object.entries(ALIASES)) {
         const t = meta.get(target);
         if (t && !meta.has(alias)) {
-          meta.set(alias, { ...t, id: `${alias} (推断自${target})` });
+          meta.set(alias, { ...t, id: `${alias} (官方确认同${target})` });
         }
       }
     } else {
